@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATTVA | Mental Wellness</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f7f5e9;
+            color: #263b32;
+            font-family: Georgia, serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            height: 85px;
+            padding: 12px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fffdf3;
+            box-shadow: 0 2px 10px #00000012;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 35px;
+            font-weight: bold;
+            color: #254b3b;
+        }
+
+        .brand img {
+            width: 75px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #254b3b;
+            padding: 13px 20px;
+            border-radius: 30px;
+            border: 1px solid #d9dfc9;
+            font-size: 16px;
+        }
+
+        .nav-links a.active {
+            background: #285440;
+            color: white;
+        }
+
+        /* Main container */
+        .container {
+            padding: 22px 30px 35px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        /* Banner */
+        .banner {
+            height: 230px;
+            border-radius: 20px;
+            background:
+                linear-gradient(90deg,
+                rgba(15, 48, 37, 0.86),
+                rgba(15, 48, 37, 0.30)),
+                url("{{ url_for('static', filename='assets/mental_wellness_banner.png') }}");
+
+            background-size: 100% 100%;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 35px 55px;
+            color: #fff7d7;
+            margin-bottom: 25px;
+        }
+
+        .banner h1 {
+            font-size: 52px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            font-size: 20px;
+            font-style: italic;
+        }
+
+        /* Activity cards */
+        .activities {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .activity-card {
+            background: #fffdf4;
+            border: 1px solid #d9ddc7;
+            border-radius: 20px;
+            min-height: 225px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            box-shadow: 0 3px 10px #00000008;
+        }
+
+        .activity-info {
+            flex: 1;
+        }
+
+        .activity-title {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 16px;
+        }
+
+        .activity-icon {
+            font-size: 36px;
+            color: #285440;
+        }
+
+        .activity-title h2 {
+            font-size: 25px;
+            font-weight: normal;
+            color: #254b3b;
+        }
+
+        .activity-info p {
+            font-size: 15px;
+            color: #626b61;
+            line-height: 1.6;
+            margin-bottom: 17px;
+        }
+
+        .activity-image {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: #edf0df;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            flex-shrink: 0;
+        }
+
+        button {
+            background: #285440;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #183d2d;
+        }
+
+        /* Activity form */
+        .activity-form {
+            display: none;
+            margin-top: 16px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f1f2e7;
+        }
+
+        .activity-form.show {
+            display: block;
+        }
+
+        .activity-form label {
+            display: block;
+            font-size: 14px;
+            margin: 10px 0 6px;
+        }
+
+        .activity-form input,
+        .activity-form textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd3bf;
+            border-radius: 8px;
+            background: white;
+            font-family: Georgia, serif;
+            font-size: 14px;
+        }
+
+        .activity-form textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .activity-form button {
+            margin-top: 12px;
+        }
+
+        .message {
+            padding: 12px 18px;
+            background: #e6efdf;
+            color: #285440;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 850px) {
+            .activities {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                height: auto;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+            }
+
+            .banner h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 15px;
+            }
+
+            .activity-image {
+                width: 85px;
+                height: 85px;
+                font-size: 38px;
+            }
+
+            .activity-card {
+                padding: 17px;
+            }
+
+            .activity-title h2 {
+                font-size: 20px;
+            }
+
+            .banner {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="brand">
+            <img src="{{ url_for('static', filename='assets/lotus_logo.png') }}"
+                 alt="SATTVA Logo">
+            SATTVA
+        </div>
+
+        <nav class="nav-links">
+            <a href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
+            <a href="{{ url_for('mental_wellness') }}" class="active">
+                ♡ Mental Wellness
+            </a>
+            <a href="{{ url_for('logout') }}">⇥ Logout</a>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <!-- Banner -->
+        <section class="banner">
+            <h1>Mental Wellness</h1>
+            <p>Calm mind. Positive thoughts. A happier you.</p>
+        </section>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Research-based activities -->
+        <section class="activities">
+
+            <!-- Meditation -->
+            <div class="activity-card">
+
+                <div class="activity-info">
+                    <div class="activity-title">
+                        <span class="activity-icon">◉</span>
+                        <h2>Mindfulness Meditation</h2>
+                    </div>
+
+                    <p>Take a pause. Breathe. Be present in the moment.</p>
+
+                    <button onclick="toggleForm('meditation')">
+                        Start Meditation
+                    </button>
+
+                    <form class="activity-form" id="meditation"
+                          action="{{ url_for('save_mental_activity') }}"
+                          method="POST">
+
+                        <input type="hidden" name="activity"
+                               value="Mindfulness Meditation">
+
+                        <label>Duration (minutes)</label>
+                        <input type="number" name="duration"
+                               min="1" max="1440" required>
+
+                        <label>Experience / Notes</label>
+                        <textarea name="notes"
+                                  placeholder="How did you feel?"></textarea>
+
+                        <button type="submit">Save Activity</button>
+                    </form>
+                </div>
+
+                <div class="activity-image">🧘</div>
+
+            </div>
+
+            <!-- Gratitude Journal -->
+            <div class="activity-card">
+
+                <div class="activity-info">
+                    <div class="activity-title">
+                        <span class="activity-icon">♡</span>
+                        <h2>Gratitude Journal</h2>
+                    </div>
+
+                    <p>Write about the positive moments in your day.</p>
+
+                    <button onclick="toggleForm('journal')">
+                        Write Now
+                    </button>
+
+                    <form class="activity-form" id="journal"
+                          action="{{ url_for('save_mental_activity') }}"
+                          method="POST">
+
+                        <input type="hidden" name="activity"
+                               value="Gratitude Journal">
+
+                        <input type="hidden" name="duration" value="0">
+
+                        <label>Today's gratitude entry</label>
+                        <textarea name="notes"
+                                  placeholder="I am grateful for..."
+                                  required></textarea>
+
+                        <button type="submit">Save Entry</button>
+                    </form>
+                </div>
+
+                <div class="activity-image">📔</div>
+
+            </div>
+
+            <!-- Gratitude List -->
+            <div class="activity-card">
+
+                <div class="activity-info">
+                    <div class="activity-title">
+                        <span class="activity-icon">✓</span>
+                        <h2>Gratitude List</h2>
+                    </div>
+
+                    <p>List the things you appreciate in your life.</p>
+
+                    <button onclick="toggleForm('gratitude')">
+                        Create List
+                    </button>
+
+                    <form class="activity-form" id="gratitude"
+                          action="{{ url_for('save_mental_activity') }}"
+                          method="POST">
+
+                        <input type="hidden" name="activity"
+                               value="Gratitude List">
+
+                        <input type="hidden" name="duration" value="0">
+
+                        <label>Things I am grateful for</label>
+                        <textarea name="notes"
+                                  placeholder="1. Family&#10;2. Health&#10;3. Friends"
+                                  required></textarea>
+
+                        <button type="submit">Save List</button>
+                    </form>
+                </div>
+
+                <div class="activity-image">📝</div>
+
+            </div>
+
+            <!-- Self Reflection -->
+            <div class="activity-card">
+
+                <div class="activity-info">
+                    <div class="activity-title">
+                        <span class="activity-icon">◇</span>
+                        <h2>Self-Reflection</h2>
+                    </div>
+
+                    <p>Pause and reflect on your thoughts and experiences.</p>
+
+                    <button onclick="toggleForm('reflection')">
+                        Reflect Now
+                    </button>
+
+                    <form class="activity-form" id="reflection"
+                          action="{{ url_for('save_mental_activity') }}"
+                          method="POST">
+
+                        <input type="hidden" name="activity"
+                               value="Self-Reflection">
+
+                        <input type="hidden" name="duration" value="0">
+
+                        <label>Today's reflection</label>
+                        <textarea name="notes"
+                                  placeholder="What did I learn today?"
+                                  required></textarea>
+
+                        <button type="submit">Save Reflection</button>
+                    </form>
+                </div>
+
+                <div class="activity-image">🪞</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        function toggleForm(id) {
+            const selected = document.getElementById(id);
+            const isOpen = selected.classList.contains("show");
+
+            document.querySelectorAll(".activity-form").forEach(form => {
+                form.classList.remove("show");
+            });
+
+            if (!isOpen) {
+                selected.classList.add("show");
+            }
+        }
+    </script>
+
+</body>
+</html>

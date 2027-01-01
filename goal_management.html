@@ -1,0 +1,818 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SATTVA | Goal Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #faf8ed;
+    color: #263d31;
+    font-family: Georgia, serif;
+}
+
+/* Navigation */
+.navbar {
+    min-height: 100px;
+    padding: 12px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffdf4;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 37px;
+    font-weight: bold;
+    color: #174a35;
+}
+
+.brand img {
+    width: 75px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #244b39;
+    padding: 14px 20px;
+    border: 1px solid #d8ddc9;
+    border-radius: 35px;
+    font-size: 17px;
+}
+
+.nav-links a.active {
+    background: #24543e;
+    color: white;
+}
+
+/* Main */
+.container {
+    max-width: 1650px;
+    margin: auto;
+    padding: 12px 24px 30px;
+}
+
+/* Banner */
+.banner {
+    width: 100%;
+    height: 215px;
+    border-radius: 22px;
+    background:
+        linear-gradient(90deg,
+        rgba(15, 45, 33, 0.12),
+        rgba(15, 45, 33, 0.02)),
+        url("{{ url_for('static', filename='assets/goal_management_banner.png') }}");
+
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-bottom: 22px;
+}
+
+/* Dashboard grid */
+.top-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+}
+
+.panel {
+    background: #fffdf5;
+    border: 1.5px solid #d5dac5;
+    border-radius: 23px;
+    padding: 20px 23px;
+}
+
+.top-grid .panel {
+    min-height: 290px;
+}
+
+.bottom-grid .panel {
+    min-height: 230px;
+}
+
+/* Section heading */
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.heading-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.heading-icon {
+    color: #24543e;
+    font-size: 43px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: normal;
+    color: #1d3027;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    background: #24543e;
+    color: white;
+    border-radius: 30px;
+    padding: 13px 23px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #163c2b;
+}
+
+.add-btn {
+    font-size: 17px;
+    padding: 14px 25px;
+}
+
+/* Goal form */
+.goal-form {
+    display: none;
+    background: #f1f2e7;
+    padding: 16px;
+    border-radius: 13px;
+    margin-bottom: 15px;
+}
+
+.goal-form.show {
+    display: block;
+}
+
+.goal-form input,
+.goal-form textarea,
+.goal-form select {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 12px;
+    border: 1px solid #cbd3c0;
+    border-radius: 8px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    background: white;
+}
+
+.goal-form label {
+    font-size: 14px;
+}
+
+.goal-form textarea {
+    min-height: 65px;
+}
+
+/* Goal item */
+.goal-item {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr) 140px;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 0;
+    border-top: 1px solid #dce0d0;
+}
+
+.goal-picture {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: #e9edd9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 62px;
+    margin: auto;
+}
+
+.goal-details h3 {
+    font-size: 24px;
+    font-weight: normal;
+    margin-bottom: 8px;
+    color: #182e24;
+}
+
+.goal-details p {
+    font-size: 15px;
+    color: #50594f;
+    line-height: 1.5;
+    margin-bottom: 9px;
+}
+
+.goal-meta {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.goal-progress-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-track {
+    height: 15px;
+    background: #dce1cf;
+    border-radius: 20px;
+    overflow: hidden;
+    flex: 1;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #286044;
+    border-radius: 20px;
+}
+
+.goal-progress-line span {
+    font-size: 15px;
+}
+
+.goal-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-left: 1px solid #cbd2c1;
+    min-height: 145px;
+}
+
+.goal-actions button {
+    border: none;
+    background: transparent;
+    color: #24543e;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.status {
+    display: inline-block;
+    background: #e4edcf;
+    color: #304b31;
+    border-radius: 25px;
+    padding: 8px 17px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Progress panel */
+.progress-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 12px;
+    height: 190px;
+}
+
+.progress-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #286044 var(--progress),
+        #e1e7d3 0
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.progress-circle::before {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #fffdf5;
+}
+
+.progress-circle strong {
+    position: relative;
+    font-size: 43px;
+    font-weight: normal;
+    color: #152c22;
+}
+
+.progress-stats {
+    border-left: 1px solid #cbd3c1;
+    padding-left: 22px;
+}
+
+.progress-stats p {
+    font-size: 18px;
+    margin: 16px 0;
+    white-space: nowrap;
+}
+
+.progress-stats span {
+    color: #24543e;
+    margin-right: 9px;
+}
+
+/* Goal planning */
+.planning-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.planning-card {
+    min-height: 145px;
+    border: 1.5px solid #d5dac5;
+    border-radius: 20px;
+    background: #fffdf5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.planning-card:hover {
+    background: #f0f2e5;
+}
+
+.planning-card .plan-icon {
+    font-size: 36px;
+    color: #24543e;
+    margin-bottom: 8px;
+}
+
+.planning-card h3 {
+    font-size: 17px;
+    font-weight: normal;
+    margin-bottom: 7px;
+}
+
+.planning-card p {
+    font-size: 14px;
+    color: #596258;
+}
+
+/* History */
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.history-header .section-heading {
+    margin-bottom: 0;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.history-table th {
+    background: #e9ecd9;
+    text-align: left;
+    padding: 10px;
+    font-weight: normal;
+}
+
+.history-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e0e2d5;
+}
+
+.completed {
+    background: #e4edcf;
+    border-radius: 20px;
+    padding: 6px 12px;
+    white-space: nowrap;
+}
+
+.empty {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+}
+
+.flash {
+    padding: 12px;
+    background: #e8efdf;
+    color: #24543e;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+/* Responsive */
+@media(max-width: 1050px) {
+    .top-grid,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+@media(max-width: 650px) {
+    .container {
+        padding: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+    }
+
+    .banner {
+        height: 160px;
+    }
+
+    .goal-item {
+        grid-template-columns: 75px 1fr;
+    }
+
+    .goal-picture {
+        width: 70px;
+        height: 70px;
+        font-size: 35px;
+    }
+
+    .goal-actions {
+        grid-column: 1 / -1;
+        min-height: auto;
+        border-left: none;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .progress-circle {
+        width: 135px;
+        height: 135px;
+    }
+
+    .progress-circle::before {
+        width: 108px;
+        height: 108px;
+    }
+
+    .progress-circle strong {
+        font-size: 32px;
+    }
+
+    .progress-stats p {
+        font-size: 14px;
+    }
+
+    .planning-options {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+        <img src="{{ url_for('static', filename='assets/lotus_logo.png') }}"
+             alt="SATTVA">
+        SATTVA
+    </div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
+        <a href="{{ url_for('goal_management') }}" class="active">
+            ◎ Goal Management
+        </a>
+        <a href="{{ url_for('progress') }}">▥ Progress</a>
+        <a href="{{ url_for('logout') }}">⇥ Logout</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <!-- Banner -->
+    <section class="banner"></section>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Top row -->
+    <section class="top-grid">
+
+        <!-- Your Goals -->
+        <div class="panel">
+
+            <div class="section-heading">
+                <div class="heading-left">
+                    <span class="heading-icon">◎</span>
+                    <h2>Your Goals</h2>
+                </div>
+
+                <button class="btn add-btn"
+                        onclick="toggleGoalForm()">
+                    + Add Goal
+                </button>
+            </div>
+
+            <form class="goal-form {% if show_form %}show{% endif %}"
+                  id="goalForm"
+                  action="{{ url_for('add_goal') }}"
+                  method="POST">
+
+                <label>Goal title</label>
+                <input type="text" name="title"
+                       placeholder="Enter your goal" required>
+
+                <label>Description</label>
+                <textarea name="description"
+                          placeholder="Describe your goal"></textarea>
+
+                <label>Goal category</label>
+                <select name="category" required>
+                    <option value="Physical Wellness">Physical Wellness</option>
+                    <option value="Mental Wellness">Mental Wellness</option>
+                    <option value="Spiritual Wellness">Spiritual Wellness</option>
+                    <option value="Personal Growth">Personal Growth</option>
+                </select>
+
+                <label>Goal frequency</label>
+                <select name="frequency" required>
+                    <option value="Daily">Daily</option>
+                    <option value="Weekly">Weekly</option>
+                    <option value="Monthly">Monthly</option>
+                </select>
+
+                <label>Target date</label>
+                <input type="date" name="target_date" required>
+
+                <button type="submit" class="btn">Save Goal</button>
+            </form>
+
+            {% for goal in goals %}
+            <div class="goal-item">
+
+                <div class="goal-picture">
+                    {% if goal['category'] == 'Physical Wellness' %}
+                        🧘
+                    {% elif goal['category'] == 'Mental Wellness' %}
+                        🧠
+                    {% elif goal['category'] == 'Spiritual Wellness' %}
+                        🪷
+                    {% else %}
+                        🎯
+                    {% endif %}
+                </div>
+
+                <div class="goal-details">
+
+                    <h3>{{ goal['title'] }}</h3>
+
+                    <p>{{ goal['description'] }}</p>
+
+                    <span class="status">
+                        {{ goal['status'] }}
+                    </span>
+
+                    <div class="goal-meta">
+                        ▦ Target Date: {{ goal['target_date'] }}
+                        &nbsp; | &nbsp; {{ goal['frequency'] }}
+                    </div>
+
+                    <div class="goal-progress-line">
+                        <div class="progress-track">
+                            <div class="progress-fill"
+                                 style="width: {{ goal['progress'] }}%">
+                            </div>
+                        </div>
+                        <span>{{ goal['progress'] }}%</span>
+                    </div>
+
+                </div>
+
+                <div class="goal-actions">
+
+                    <form action="{{ url_for('update_goal', goal_id=goal['id']) }}"
+                          method="POST">
+
+                        <button type="submit"
+                                name="action"
+                                value="complete"
+                                title="Mark completed">✓</button>
+
+                    </form>
+
+                    <form action="{{ url_for('delete_goal', goal_id=goal['id']) }}"
+                          method="POST"
+                          onsubmit="return confirm('Delete this goal?')">
+
+                        <button type="submit" title="Delete goal">▤</button>
+
+                    </form>
+
+                </div>
+
+            </div>
+            {% else %}
+                <p class="empty">No goals added yet. Click Add Goal to begin.</p>
+            {% endfor %}
+
+        </div>
+
+        <!-- Goal Progress -->
+        <div class="panel">
+
+            <div class="section-heading">
+                <div class="heading-left">
+                    <span class="heading-icon">▥</span>
+                    <h2>Goal Progress</h2>
+                </div>
+            </div>
+
+            <div class="progress-content">
+
+                <div class="progress-circle"
+                     style="--progress: {{ overall_progress }}%">
+                    <strong>{{ overall_progress }}%</strong>
+                </div>
+
+                <div class="progress-stats">
+                    <p><span>✓</span>
+                        {{ completed_count }} Completed
+                    </p>
+
+                    <p><span>◷</span>
+                        {{ in_progress_count }} In Progress
+                    </p>
+
+                    <p><span>Ⅱ</span>
+                        {{ pending_count }} Pending
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Bottom row -->
+    <section class="bottom-grid">
+
+        <!-- Goal Planning -->
+        <div class="panel">
+
+            <div class="section-heading">
+                <div class="heading-left">
+                    <span class="heading-icon">▦</span>
+                    <h2>Goal Planning</h2>
+                </div>
+            </div>
+
+            <div class="planning-options">
+
+                <div class="planning-card"
+                     onclick="selectFrequency('Daily')">
+                    <span class="plan-icon">🏃</span>
+                    <h3>Set Daily Goal</h3>
+                    <p>Plan for today</p>
+                </div>
+
+                <div class="planning-card"
+                     onclick="selectFrequency('Weekly')">
+                    <span class="plan-icon">▦</span>
+                    <h3>Set Weekly Goal</h3>
+                    <p>Plan for this week</p>
+                </div>
+
+                <div class="planning-card"
+                     onclick="selectFrequency('Monthly')">
+                    <span class="plan-icon">🏆</span>
+                    <h3>Set Monthly Goal</h3>
+                    <p>Plan for this month</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Achievement History -->
+        <div class="panel">
+
+            <div class="history-header">
+                <div class="section-heading">
+                    <div class="heading-left">
+                        <span class="heading-icon">🏆</span>
+                        <h2>Achievement History</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Goal</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for goal in history %}
+                    <tr>
+                        <td>{{ goal['title'] }}</td>
+                        <td>{{ goal['completed_date'] }}</td>
+                        <td><span class="completed">Completed</span></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="empty">
+                            No completed goals yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+function toggleGoalForm() {
+    document.getElementById("goalForm").classList.toggle("show");
+}
+
+function selectFrequency(frequency) {
+    const form = document.getElementById("goalForm");
+
+    form.classList.add("show");
+
+    const frequencySelect = form.querySelector(
+        'select[name="frequency"]'
+    );
+
+    frequencySelect.value = frequency;
+
+    form.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+</script>
+
+</body>
+</html>
