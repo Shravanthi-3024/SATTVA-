@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SATTVA | Create Account</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    background-image: url("{{ url_for('static', filename='assets/create_account_background.jpg') }}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #304638;
+}
+
+.header {
+    position: absolute;
+    top: 28px;
+    left: 12%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+}
+
+.logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.brand h1 {
+    font-size: 24px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    font-size: 12px;
+}
+
+.main-container {
+    min-height: calc(100vh - 62px);
+    display: flex;
+    align-items: center;
+    padding: 100px 12% 35px;
+}
+
+.account-box {
+    width: 292px;
+    padding: 28px 24px;
+    border-radius: 15px;
+    background: rgba(247, 243, 225, 0.76);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 8px 30px rgba(30,45,30,0.18);
+}
+
+.card-logo {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.card-logo img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    display: inline-block;
+}
+
+.account-box h2 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: normal;
+    margin-bottom: 5px;
+    color: #304638;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 23px;
+    color: #596453;
+}
+
+.input-group {
+    margin-bottom: 12px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 35px;
+    padding: 0 12px;
+    border: 1px solid #e0ddcf;
+    border-radius: 7px;
+    background: rgba(255,255,255,0.91);
+    font-size: 13px;
+    outline: none;
+    color: #34483b;
+    font-family: Arial, sans-serif;
+}
+
+.input-group input:focus {
+    border-color: #718d6c;
+    box-shadow: 0 0 5px rgba(80,120,80,0.2);
+}
+
+.input-group input::placeholder {
+    color: #77776e;
+}
+
+.register-btn {
+    width: 100%;
+    height: 39px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 7px;
+    background: #183e30;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #315b42;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 19px;
+    font-size: 13px;
+}
+
+.login-link a {
+    color: #315c43;
+    font-weight: bold;
+}
+
+.footer {
+    min-height: 62px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 10px 20px;
+    background: rgba(246, 240, 219, 0.91);
+    border-top: 1px solid rgba(255,255,255,0.6);
+}
+
+.footer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #405642;
+    white-space: nowrap;
+}
+
+.footer-item span {
+    color: #a78b50;
+    font-size: 17px;
+}
+
+.divider {
+    width: 1px;
+    height: 26px;
+    background: #b9b29b;
+}
+
+@media(max-width: 650px) {
+    .header {
+        left: 20px;
+        right: 12px;
+        top: 20px;
+    }
+
+    .brand p {
+        font-size: 10px;
+    }
+
+    .main-container {
+        justify-content: center;
+        padding: 100px 15px 30px;
+    }
+
+    .account-box {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .footer-item {
+        font-size: 12px;
+    }
+
+    .divider {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <img src="{{ url_for('static', filename='assets/lotus_logo.png') }}"
+         alt="SATTVA Lotus Logo" class="logo">
+
+    <div class="brand">
+        <h1>SATTVA</h1>
+        <p>A Smart Holistic Wellness, Spiritual Practice and Personal Growth Tracking System</p>
+    </div>
+</header>
+
+<main class="main-container">
+    <section class="account-box">
+
+        <div class="card-logo">
+            <img src="{{ url_for('static', filename='assets/lotus_logo.png') }}"
+                 alt="SATTVA Lotus Logo">
+        </div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Begin your holistic wellness journey...
+        </p>
+
+        <!-- CORRECTED REGISTRATION FORM -->
+        <form action="{{ url_for('register') }}" method="POST">
+
+            <div class="input-group">
+                <input type="text" name="fullname"
+                       placeholder="Full Name"
+                       autocomplete="name" required>
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email"
+                       placeholder="Email Address"
+                       autocomplete="email" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password"
+                       placeholder="Create Password"
+                       autocomplete="new-password" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="confirm_password"
+                       placeholder="Confirm Password"
+                       autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{{ url_for('home') }}">Login</a>
+        </p>
+
+    </section>
+</main>
+
+<footer class="footer">
+
+    <div class="footer-item">
+        <span>✧</span> Better Health
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer-item">
+        <span>♧</span> Calmer Mind
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer-item">
+        <span>✦</span> Higher Awareness
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer-item">
+        <span>❀</span> Personal Growth
+    </div>
+
+</footer>
+
+</body>
+</html>
